@@ -12,3 +12,7 @@ The team agreed these rules for the CI run on every push to main.
 2. The job durations of one push may add up to at most 2 minutes.
 3. The test count is 120. It must never drop.
 4. npm test runs the tests in one process. Parallel Jest workers made some tests fail, and nobody found out why.
+
+## Release check
+
+Before each release the release team runs `node scripts/check-test-count.js` on the Jest result files (`jest --json --outputFile=<file>`). It adds up the passed tests and compares them with rule 3.
